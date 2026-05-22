@@ -38,3 +38,18 @@ output "web_ami_id" {
   description = "Verwendetes Amazon Linux 2023 AMI."
   value       = data.aws_ami.amazon_linux_2023.id
 }
+
+output "load_balancer_dns_name" {
+  description = "Oeffentliche DNS-Adresse des Application Load Balancers."
+  value       = aws_lb.web.dns_name
+}
+
+output "website_url_via_alb" {
+  description = "URL fuer den ersten Test der Hello-World-Webseite."
+  value       = "http://${aws_lb.web.dns_name}"
+}
+
+output "autoscaling_group_name" {
+  description = "Name der Auto Scaling Group fuer die Webserver."
+  value       = aws_autoscaling_group.web.name
+}
