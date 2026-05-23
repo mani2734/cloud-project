@@ -53,3 +53,13 @@ output "autoscaling_group_name" {
   description = "Name der Auto Scaling Group fuer die Webserver."
   value       = aws_autoscaling_group.web.name
 }
+
+output "cloudfront_domain_name" {
+  description = "Globale CloudFront-Domain der Webanwendung."
+  value       = aws_cloudfront_distribution.web.domain_name
+}
+
+output "website_url_via_cloudfront" {
+  description = "Globale HTTPS-URL der Webanwendung ueber CloudFront."
+  value       = "https://${aws_cloudfront_distribution.web.domain_name}"
+}
